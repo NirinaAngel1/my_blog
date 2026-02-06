@@ -10,6 +10,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\Comment;
+use App\Form\CommentType;
 
 #[Route('/article')]
 final class ArticleController extends AbstractController
@@ -17,8 +19,9 @@ final class ArticleController extends AbstractController
     #[Route(name: 'app_article_index', methods: ['GET'])]
     public function index(ArticleRepository $articleRepository): Response
     {
+        $articles = $articleRepository->findAll();
         return $this->render('article/index.html.twig', [
-            'articles' => $articleRepository->findAll(),
+            'articles' => $articles,
         ]);
     }
 
@@ -30,6 +33,9 @@ final class ArticleController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $user = $this->getUser();
+            //associé l'article à son auteur
+            $article->setAuthor($user);
             $entityManager->persist($article);
             $entityManager->flush();
 
@@ -43,10 +49,28 @@ final class ArticleController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_article_show', methods: ['GET'])]
-    public function show(Article $article): Response
+    public function show(Request $request, Article $article, EntityManagerInterface $entityManager): Response
     {
+        $comment = new Comment();
+        
+        $form = $this->createForm(CommentType::class, $comment);
+
+        $form->handleRequest($request);
+
+        if($form->isSubmitted() && $form->isValid()){
+            $comment->setArticle($article);
+            $comment->setAuthor($this->getUser());
+
+            $entityManager->persist($comment);
+
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_article_show', ['id'=> $article->getId()]);
+        }
+
         return $this->render('article/show.html.twig', [
             'article' => $article,
+            'commentForm'=> $form->createView(),
         ]);
     }
 

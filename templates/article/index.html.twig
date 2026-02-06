@@ -11,7 +11,8 @@
                     <th class="py-3 px-4 w-1/12 text-left">Id</th>
                     <th class="py-3 px-4 w-2/12 text-left">Titre</th>
                     <th class="py-3 px-4 w-4/12 text-left">Contenu</th>
-                    <th class="py-3 px-4 w-2/12 text-left">Auteur</th>
+                    <th class="py-3 px-4 w-1/12 text-left">Auteur</th>
+                    <th class="py-3 px-4 w-1/12 text-left">Catégorie</th>
                     <th class="py-3 px-4 w-1/12 text-left">Date pub</th>
                     <th class="py-3 px-4 w-2/12 text-left">Actions</th>
                 </tr>
@@ -22,21 +23,24 @@
                 <td class="py-2 px-4">{{ article.id }}</td>
                 <td class="py-2 px-4">{{ article.title }}</td>
                 <td class="py-2 px-4">{{ article.content|striptags|slice(0,200) ~ '...' }}</td>
-                <td class="py-2 px-4">{{ article.author ?? "Anonyme" }}</td>
+                <td class="py-2 px-4">{{ article.author.username ?? "Anonyme" }}</td>
+                <td class="py-2 px-4">{{ article.category.name }}</td>
                 <td class="py-2 px-4">{{ article.publishedAt ? article.publishedAt|date('Y-m-d') : '' }}</td>
-                <td class="py-2 px-4 text-center flex items-center justify-center space-x-2">
-    <a href="{{ path('app_article_edit', {'id': article.id}) }}"
-       class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded transition-colors">
-        Modifier
-    </a>
-    <form action="{{ path('app_article_delete', {'id': article.id}) }}" method="POST">
-        <button type="submit"
-                class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded transition-colors"
-                onclick="return confirm('Voulez-vous vraiment supprimer cet article ?');">
-            Supprimer
-        </button>
-    </form>
-</td>
+                <td class="py-2 px-4 align-middle">
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <a href="{{ path('app_article_edit', {'id': article.id}) }}"
+                    class="bg-gray-300 hover:bg-yellow-400 text-white px-3 py-1 rounded transition-colors">
+                        modif
+                    </a>
+                    <form action="{{ path('app_article_delete', {'id': article.id}) }}" method="POST">
+                        <button type="submit"
+                                class="bg-gray-300 hover:bg-red-400 text-white px-3 py-1 rounded transition-colors"
+                                onclick="return confirm('Voulez-vous vraiment supprimer cet article ?');">
+                            suppr
+                        </button>
+                    </form>
+                    </div>
+                </td>
             </tr>
         {% else %}
             <tr>

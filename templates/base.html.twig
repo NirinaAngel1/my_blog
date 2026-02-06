@@ -21,13 +21,11 @@
             <nav class="space-x-4 text-gray-700 font-medium">
                 <a href="{{ path('app_main') }}" class="hover:text-blue-600 transition-colors">Accueil</a>
                 <a href="{{ path('app_article_index') }}" class="hover:text-blue-600 transition-colors">Articles</a>
-                <a href="#" class="hover:text-blue-600 transition-colors">Catégories</a>
+                <a href="{{ path('app_category_index') }}" class="hover:text-blue-600 transition-colors">Catégories</a>
                 {% if app.user %}
-                {# path('app_logout') #}
-                    <a href="#" class="hover:text-red-500 transition-colors">Déconnexion</a>
+                    <a href="{{ path('app_logout') }}" class="hover:text-red-500 transition-colors">Déconnexion</a>
                 {% else %}
-                {# path('app_login') #}
-                    <a href="#" class="hover:text-blue-600 transition-colors">Connexion</a>
+                    <a href="{{ path('app_login') }}" class="hover:text-blue-600 transition-colors">Connexion</a>
                 {% endif %}
             </nav>
         </div>
