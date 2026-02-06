@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}New Blog{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        
+        {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
+        {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body class="bg-gray-100 min-h-screen flex flex-col font-sans">
+        <!--HEADER-->
+        <header class="bg-white shadow-md py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-4">
+            <a href="{{ path('app_main') }}" class="text-2xl font-bold text-blue-600 hover:text-blue-700">NewBlog</a>
+            <nav class="space-x-4 text-gray-700 font-medium">
+                <a href="{{ path('app_main') }}" class="hover:text-blue-600 transition-colors">Accueil</a>
+                <a href="{{ path('app_article_index') }}" class="hover:text-blue-600 transition-colors">Articles</a>
+                <a href="#" class="hover:text-blue-600 transition-colors">Catégories</a>
+                {% if app.user %}
+                {# path('app_logout') #}
+                    <a href="#" class="hover:text-red-500 transition-colors">Déconnexion</a>
+                {% else %}
+                {# path('app_login') #}
+                    <a href="#" class="hover:text-blue-600 transition-colors">Connexion</a>
+                {% endif %}
+            </nav>
+        </div>
+        </header>
+        <!--MAIN CONTENT-->
+        <main class="flex-grow max-w-6xl mx-auto px-4">
+        {% block body %}{% endblock %}
+        </main>
+        <!--FOOTER-->
+        <footer class="bg-white shadow-inner py-6 mt-8">
+            <div class="max-w-6xl mx-auto text-center text-gray-500 text-sm">
+                &copy; {{ "now"|date('Y') }} NewBlog. Tous droits réservés.
+            </div>
+        </footer>
+    </body>
+</html>

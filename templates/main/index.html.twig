@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - NewBlog{% endblock %}
+
+{% block body %}
+<h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Bienvenue sur NewBlog</h1>
+
+    <h2 class="text-xl font-semibold text-gray-700 mb-4">Derniers articles publiés</h2>
+
+    <div class="grid md-grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for article in articles %}
+        <div class="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <div class="p-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">{{ article.title }}</h3>
+                <p class="text-sm text-gray-500 mb-2">Publié le : {{ article.publishedAt|date('d-m-Y H:i') }}</p>
+                <p class="text-gray-700 mb-4">{{ article.content|striptags|slice(0,150) ~ '...' }}</p>
+                <a href="{{ path('app_article_show', {'id': article.id}) }}"
+                class="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                Lire la suite
+                </a>
+            </div>
+        </div>
+    {% else %}
+        <p class="col-span-full text-center text-gray-500 font-medium">Aucun article publié pour le moment.</p>
+    {% endfor %}
+    </div>
+{% endblock %}
