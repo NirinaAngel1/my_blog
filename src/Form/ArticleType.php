@@ -6,21 +6,33 @@ use App\Entity\Article;
 use App\Entity\Category;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 class ArticleType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('title')
-            ->add('content')
+            ->add('title', TextType::class, [
+                'label'=>'Titre de l\'article'
+            ])
+            ->add('content', TextareaType::class, [
+                'label'=>'Contenu',
+            ])
             ->add('category', EntityType::class,[
                 'class'=>Category::class,
-                'choice_label'=>'name'
+                'choice_label'=>'name',
+                'label'=>'Catégorie',
+                'placeholder'=>'choisir une catégorie'
             ])
-            ->add('isPublished')
+            ->add('isPublished', CheckboxType::class, [
+                'label'=>'Publier immédiatement',
+                'required'=>false,
+            ])
         ;
     }
 

@@ -1,13 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Category{% endblock %}
+{% block title %}Modif catégorie | NewBlog{% endblock %}
 
 {% block body %}
-    <h1>Edit Category</h1>
-
-    {{ include('category/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_category_index') }}">back to list</a>
-
-    {{ include('category/_delete_form.html.twig') }}
+    <section class="py-10">
+        <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-white rounded-xl shadow-xl p-10">
+        <div class="mb-10 border-b border-gray-200 pb-6">
+            <h1 class="text-2xl font-bold text-gray-800 text-center mb-4">Modification de la catégorie</h1>
+        </div>
+            {{ include('category/_form.html.twig', {'button_label': 'Update'}) }}
+        <div class="mt-8 flex justify-between items-center">
+            <a 
+            href="{{ path('app_category_index') }}"
+            class="text-sm text-gray-600 hover:text-gray-900 transition"
+            >← Retour à la liste</a>
+            <span class="bg-red-200 px-3 py-2 rounded-lg text-white hover:bg-red-600">
+            {{ include('category/_delete_form.html.twig') }}</span>
+            </div>
+        </div>
+        </div>
+    </section>
 {% endblock %}

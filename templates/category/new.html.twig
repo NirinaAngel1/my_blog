@@ -1,11 +1,26 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Category{% endblock %}
+{% block title %}Création d'une catégorie | NewBlog{% endblock %}
 
 {% block body %}
-    <h1>Create new Category</h1>
+    <section class="py-10">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-white rounded-xl shadow-xl p-10">
+            <div class="mb-10 border-b border-gray-200 pb-6">
+                <h1 class="text-2xl font-bold text-gray-800 text-center mb-4">Créer une nouvelle catégories</h1>
+            </div>
+            <div class="space-y-6 border-gray-400">
+                {{ include('category/_form.html.twig') }}
+            </div>
 
-    {{ include('category/_form.html.twig') }}
+            <div class="mt-8 flex justify-between items-center">
+                <a 
+                href="{{ path('app_category_index') }}"
+                class="text-sm text-gray-600 hover:text-gray-900 transition"
+                >← Retour à la liste</a>
+            </div>
 
-    <a href="{{ path('app_category_index') }}">back to list</a>
+        </div>
+    </div>
+</section>
 {% endblock %}

@@ -1,13 +1,27 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Article{% endblock %}
+{% block title %}Modif article | NewBlog{% endblock %}
 
 {% block body %}
-    <h1>Edit Article</h1>
-
+<section class="py-10">
+<div class="max-w-6xl mx-auto px-6">
+<div class="bg-white rounded-xl shadow-xl p-10">
+    <div class="mb-10 border-b border-gray-200 pb-6">
+        <h1 class="text-2xl font-bold text-gray-800 text-center mb-4">Modification de l'article</h1>
+        <p class="text-sm text-gray-500 mt-1">Vous allez modifier l'article, veuillez bien vérifier avant d'enregistrer</p>
+    </div>
+    <div class="space-y-6 border-gray-400">
     {{ include('article/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_article_index') }}">back to list</a>
-
+    </div>
+    <div class="mt-8 flex justify-between items-center">
+    <a 
+    href="{{ path('app_article_index') }}"
+    class="text-sm text-gray-600 hover:text-gray-900 transition"
+    >← Retour à la liste</a>
+    <span class="bg-red-200 px-3 py-2 rounded-lg text-white hover:bg-red-600">
     {{ include('article/_delete_form.html.twig') }}
+    </span>
+</div>
+</div>
+</section>
 {% endblock %}

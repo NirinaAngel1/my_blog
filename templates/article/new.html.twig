@@ -1,11 +1,27 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Article{% endblock %}
+{% block title %}Création d'article | NewBlog{% endblock %}
 
 {% block body %}
-    <h1>Create new Article</h1>
+<section class="py-10">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-white rounded-xl shadow-xl p-10">
+            <div class="mb-10 border-b border-gray-200 pb-6">
+                <h1 class="text-2xl font-bold text-gray-800 text-center mb-4">Créer un nouvel article</h1>
+                <p class="text-sm text-gray-500 mt-1">Rédigez et publiez un nouvel article sur le blog</p>
+            </div>
+            <div class="space-y-6 border-gray-400">
+                {{ include('article/_form.html.twig') }}
+            </div>
 
-    {{ include('article/_form.html.twig') }}
+            <div class="mt-8 flex justify-between items-center">
+                <a 
+                href="{{ path('app_article_index') }}"
+                class="text-sm text-gray-600 hover:text-gray-900 transition"
+                >← Retour à la liste</a>
+            </div>
 
-    <a href="{{ path('app_article_index') }}">back to list</a>
+        </div>
+    </div>
+</section>
 {% endblock %}
