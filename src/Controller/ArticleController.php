@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Comment;
 use App\Form\CommentType;
+use App\Repository\CommentRepository;
 
 #[Route('/article')]
 final class ArticleController extends AbstractController
@@ -48,29 +49,41 @@ final class ArticleController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_article_show', methods: ['GET'])]
-    public function show(Request $request, Article $article, EntityManagerInterface $entityManager): Response
+    #[Route('/{id}', name: 'app_article_show', methods: ['GET', 'POST'])]
+    public function show(
+        Request $request,
+        Article $article,
+        EntityManagerInterface $entityManager,
+        CommentRepository $commentRepository): Response
     {
+        //commentaire dans la bdd
+        $comments = $commentRepository->findByArticle($article);
+
+        //création nouveau commentaire
         $comment = new Comment();
         
-        $form = $this->createForm(CommentType::class, $comment);
-
-        $form->handleRequest($request);
-
-        if($form->isSubmitted() && $form->isValid()){
+        if($this->getUser()){
             $comment->setArticle($article);
             $comment->setAuthor($this->getUser());
+            
+            $form = $this->createForm(CommentType::class, $comment);
 
+            $form->handleRequest($request);
+        
+        if($form->isSubmitted() && $form->isValid()){
             $entityManager->persist($comment);
-
             $entityManager->flush();
-
+            
             return $this->redirectToRoute('app_article_show', ['id'=> $article->getId()]);
+        }
+        } else {
+            $form=null;
         }
 
         return $this->render('article/show.html.twig', [
             'article' => $article,
-            'commentForm'=> $form->createView(),
+            'comments'=>$comments,
+            'commentForm'=> $form?->createView(),
         ]);
     }
 
