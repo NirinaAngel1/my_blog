@@ -3,13 +3,14 @@
 {% block title %}Inscription | NewBlog{% endblock %}
 
 {% block body %}
+<section class="py-16 min-h-screen">
 <div class="min-h-[70vh] flex items-center justify-center">
-    <div class="bg-white w-full max-w-md p-8 rounded-xl shadow-lg">
-
+    <div class="bg-white rounded-xl shadow-xl p-10">
+        <div class="w-96 min-w-72 mb-8 text-center">
         <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">
             Créer un compte
         </h1>
-
+        </div>
         {# erreurs globales #}
         {% if registrationForm.vars.errors|length > 0 %}
             <div class="bg-red-50 text-red-700 text-sm p-3 rounded-lg mb-4">
@@ -17,7 +18,7 @@
             </div>
         {% endif %}
 
-        {{ form_start(registrationForm, { attr: { class: 'space-y-4' } }) }}
+        {{ form_start(registrationForm, { attr: { class: 'space-y-6' } }) }}
 
 
             <div>
@@ -93,4 +94,5 @@
 
     </div>
 </div>
+</section>
 {% endblock %}

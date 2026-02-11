@@ -3,12 +3,12 @@
 {% block title %}Création d'article | NewBlog{% endblock %}
 
 {% block body %}
-<section class="py-10">
-    <div class="max-w-6xl mx-auto px-6">
+<section class="py-16 min-h-screen">
+    <div class="max-w-xl mx-auto px-6">
         <div class="bg-white rounded-xl shadow-xl p-10">
-            <div class="mb-10 border-b border-gray-200 pb-6">
-                <h1 class="text-2xl font-bold text-gray-800 text-center mb-4">Créer un nouvel article</h1>
-                <p class="text-sm text-gray-500 mt-1">Rédigez et publiez un nouvel article sur le blog</p>
+            <div class="w-96 min-w-72 mb-8 text-center">
+                <h1 class="text-3xl font-bold text-gray-800">Créer un nouvel article</h1>
+                <p class="text-sm text-gray-500 mt-3">Rédigez et publiez un nouvel article sur le blog</p>
             </div>
             <div class="space-y-6 border-gray-400">
                 {{ include('article/_form.html.twig') }}

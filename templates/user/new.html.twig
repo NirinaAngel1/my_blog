@@ -3,9 +3,22 @@
 {% block title %}Nouvel utilisateur | NewBlog{% endblock %}
 
 {% block body %}
-    <h1>Create new User</h1>
-
-    {{ include('user/_form.html.twig') }}
-
-    <a href="{{ path('app_user_index') }}">back to list</a>
+<section class="py-16 min-h-screen">
+    <div class="max-w-xl mx-auto px-6">
+        <div class="bg-white rounded-xl shadow-xl p-10">
+            <div class="w-96 min-w-72 mb-8 text-center">
+                <h1 class="text-3xl font-bold text-gray-800">Nouvel utilisateur</h1>
+            </div>
+            <div class="space-y-6 border-gray-400">
+                {{ include('user/_form.html.twig') }}
+            </div>
+    <div class="mt-8 flex justify-between items-center">
+        <a 
+        href="{{ path('app_user_index') }}"
+        class="text-sm text-gray-600 hover:text-gray-900 transition"
+        >← Retour à la liste</a>
+        </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
