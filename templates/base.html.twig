@@ -20,15 +20,21 @@
             <a href="{{ path('app_main') }}" class="text-2xl font-bold text-blue-600 hover:text-blue-700">NewBlog</a>
             <nav class="space-x-4 text-gray-700 font-medium">
                 <a href="{{ path('app_main') }}" class="hover:text-blue-600 transition-colors">Accueil</a>
+                {% if is_granted('ROLE_ADMIN')%}
                 <a href="{{ path('app_article_index') }}" class="hover:text-blue-600 transition-colors">Articles</a>
                 <a href="{{ path('app_category_index') }}" class="hover:text-blue-600 transition-colors">Catégories</a>
-                {% if app.user %}
-                    <a href="{{ path('app_logout') }}" class="hover:text-red-500 transition-colors">Déconnexion</a>
-                {% else %}
-                    <a href="{{ path('app_login') }}" class="hover:text-blue-600 transition-colors">Connexion</a>
+                {% elseif is_granted('ROLE_EDITOR')%}
+                    <a href="{{ path('app_article_index') }}" class="hover:text-blue-600 transition-colors">Articles</a>
                 {% endif %}
                 {% if is_granted('ROLE_ADMIN') %}
                     <a href="{{ path('app_user_index') }}" class="hover:text-blue-600 transition-colors">Paramètres utilisateurs</a>
+                    {% elseif is_granted('ROLE_USER') or is_granted('ROLE_EDITOR') %}
+                    <a href="{{ path('app_user_edit', {id:app.user.id}) }}">Mon profil</a>
+                {% endif %}
+                {% if app.user %}
+                    <a href="{{ path('app_logout') }}" class="bg-gray-300 px-3 py-2 hover:bg-red-500 rounded shadow hover:text-white hover:font-semibold transition-colors">Déconnexion</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="bg-gray-300 px-3 py-2 hover:bg-blue-600 rounded shadow hover:text-white transition-colors">Connexion</a>
                 {% endif %}
             </nav>
         </div>

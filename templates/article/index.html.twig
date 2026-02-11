@@ -28,10 +28,15 @@
                 <td class="py-2 px-4">{{ article.publishedAt ? article.publishedAt|date('Y-m-d') : '' }}</td>
                 <td class="py-2 px-4 align-middle">
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+                    {% if is_granted('ARTICLE_EDIT', article) %}
                     <a href="{{ path('app_article_edit', {'id': article.id}) }}"
                     class="bg-gray-300 hover:bg-yellow-400 text-white px-3 py-1 rounded transition-colors">
                         modif
                     </a>
+                        {% else %}
+                        <p class="text-gray-700 text-sm text-center">Pas d'actions</p>
+                    {% endif %}
+                    {% if is_granted('ROLE_ADMIN')%}
                     <form action="{{ path('app_article_delete', {'id': article.id}) }}" method="POST">
                         <button type="submit"
                                 class="bg-gray-300 hover:bg-red-400 text-white px-3 py-1 rounded transition-colors"
@@ -39,6 +44,7 @@
                             suppr
                         </button>
                     </form>
+                    {% endif %}
                     </div>
                 </td>
             </tr>

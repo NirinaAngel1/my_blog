@@ -20,7 +20,9 @@ class UserType extends AbstractType
                 'label'=>'Adresse e-mail'
             ])
             ->add('password', PasswordType::class, [
-                'label'=>'Mot de passe'
+                'label'=>'Mot de passe',
+                'mapped'=>false,
+                'required'=>false
             ])
             ->add('username', TextType::class, [
                 'label'=>'Nom d\'utilisateur'
