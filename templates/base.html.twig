@@ -11,6 +11,7 @@
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
+            <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
         {% endblock %}
     </head>
     <body class="bg-gray-100 min-h-screen flex flex-col font-sans">
@@ -19,6 +20,9 @@
         <div class="max-w-6xl mx-auto flex justify-between items-center px-4">
             <a href="{{ path('app_main') }}" class="text-2xl font-bold text-blue-600 hover:text-blue-700">NewBlog</a>
             <nav class="space-x-4 text-gray-700 font-medium">
+                {% if app.user %}
+                <a href="{{ path('app_dashboard') }}" class="hover:text-blue-600 transition-colors">Dashboard</a>
+                {% endif %}
                 <a href="{{ path('app_main') }}" class="hover:text-blue-600 transition-colors">Accueil</a>
                 {% if is_granted('ROLE_ADMIN')%}
                 <a href="{{ path('app_article_index') }}" class="hover:text-blue-600 transition-colors">Articles</a>

@@ -27,6 +27,24 @@ class ArticleRepository extends ServiceEntityRepository
 
             return $qb->getResult();
     }
+
+    public function countPublishedByMonth():array
+    {
+        $conn = $this->getEntityManager()->getConnection();
+
+        $sql = "
+            SELECT
+                DATE_FORMAT(published_at, '%Y-%m') AS month,
+                COUNT(id) AS total
+            FROM article
+            WHERE is_published = 1
+                AND published_at >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
+            GROUP BY month
+            ORDER BY month ASC
+        ";
+
+        return $conn->executeQuery($sql)->fetchAllAssociative();
+    }
     //    /**
     //     * @return Article[] Returns an array of Article objects
     //     */

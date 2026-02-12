@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard | NewBlog{% endblock %}
+{% block javascripts %}
+    <script>
+        window.dashboardData = {{ article_par_mois|json_encode|raw }}
+    </script>
+    <script type="module">
+        import { initArticlesChart } from '{{ asset('js/dashboard.js') }}';
+        initArticlesChart(window.dashboardData);
+    </script>
+{% endblock %}
+{% block body %}
+<div class="mx-auto px-4">
+        <h1 class="text-2xl font-bold text-gray-600 mb-6">Dashboard</h1>
+        <div class="m-8 p-4">
+            <p class="text-xl text-gray-600">Quelques statistiques à savoir sur NewBlog!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl shadow p-6">
+                <p class="text-sm text-gray-500 text-center font-medium">Nombre total d'articles</p>
+                <p class="text-5xl font-bold text-gray-800 text-center">{{ nb_article }}</p>
+            </div>
+       
+            <div class="bg-white rounded-2xl shadow p-6">
+                <p class="text-sm text-gray-500 text-center font-medium">Articles publiés</p>
+                <p class="text-5xl font-bold text-green-600 text-center">{{ nb_article_publie }}</p>
+            </div>
+        
+            <div class="bg-white rounded-2xl shadow p-6">
+                <p class="text-sm text-gray-500 text-center font-medium">Nombre d'utilisateurs</p>
+                <p class="text-5xl font-bold text-blue-600 text-center">{{ nb_user }}</p>
+            </div>
+        
+            <div class="bg-white rounded-2xl shadow p-6">
+                <p class="text-sm text-gray-500 text-center font-medium">Nombre de commentaires</p>
+                <p class="text-5xl font-bold text-purple-600 text-center">{{ nb_comment }}</p>
+            </div>
+        </div>
+
+        <div class="mt-10 bg-white rounded-2xl shadow p-6">
+            <h2 class="text-lg font-semibold text-gray-700 mb-4">
+                Articles publiés par mois
+            </h2>
+            <canvas id="articlesChart"></canvas>
+        </div>
+    </div>
+{% endblock %}
